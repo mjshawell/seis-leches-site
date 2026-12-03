@@ -1,44 +1,74 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces/soft.css";
+@import "@fontsource-variable/fraunces/soft-italic.css";
+@import "@fontsource-variable/manrope";
 
 /*
-  Design tokens. This is the B&W wireframe theme.
-  To apply the brand kit later, change the values here (and the font imports);
-  components only use these semantic names, never raw colors.
+  Design tokens: Seis Leches Brand Kit, "Mission Modern".
+  Components only use these semantic names, never raw colors, so a brand
+  change is an edit here. Contrast notes follow the kit's accessibility rules.
 */
 @theme {
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-display: "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
 
-  --color-paper: #ffffff;   /* page background */
-  --color-panel: #f4f4f4;   /* alternate section background */
-  --color-fill: #ededed;    /* image placeholders, logo slots */
-  --color-line: #e0e0e0;    /* hairlines, dividers */
-  --color-frame: #c4c4c4;   /* placeholder outlines */
-  --color-field: #8a8a8a;   /* form field borders (3:1 on paper) */
-  --color-muted: #555555;   /* eyebrows, captions (7.4:1 on paper) */
-  --color-body: #444444;    /* body copy (9.7:1 on paper) */
-  --color-ink: #111111;     /* headlines, primary actions, dark bands */
-  --color-ink-muted: #bbbbbb; /* secondary text on ink */
-  --color-ink-body: #cccccc;  /* body text on ink */
-  --color-ink-line: #333333;  /* dividers on ink */
-  --color-accent: #111111;  /* primary CTA; becomes terracotta with the brand kit */
-  --color-on-accent: #ffffff;
+  /* Grounds */
+  --color-paper: #F4EDE1;     /* limewash: page ground */
+  --color-card: #FBF7F0;      /* raised cards on limewash */
+  --color-panel: #E8D9C2;     /* adobe: section bands */
+  --color-fill: #D9C3A1;      /* sandstone: image placeholders */
+  --color-line: #DCCBB0;      /* hairline: dividers, card borders */
+  --color-frame: #B89C74;     /* placeholder outlines on sandstone */
+  --color-field: #8C7A66;     /* form field borders (3:1+ on limewash and card) */
+
+  /* Text */
+  --color-ink: #1F1B17;       /* iron: text, dark bands, logo base */
+  --color-body: #5E5246;      /* muted: body copy on limewash/adobe (6.4:1) */
+  --color-muted: #5E5246;
+  --color-ink-muted: #D8CDBD; /* on-dark-muted: secondary text on iron */
+  --color-ink-body: #D8CDBD;
+  --color-ink-line: #3A322B;  /* dividers on iron */
+
+  /* Brand */
+  --color-accent: #A0441F;      /* terracotta: actions and key emphasis only */
+  --color-accent-deep: #7A3317; /* terracotta-deep: hover/pressed */
+  --color-on-accent: #FFFFFF;   /* white on terracotta 6.3:1; never dark text on it */
+  --color-olive: #4E5A3A;       /* secondary brand: eyebrows */
+  --color-saltillo: #D9A441;    /* highlight on iron only */
+  --color-cobalt: #2C3E88;      /* results only: hero metrics, links. Never on iron/olive/terracotta */
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-paper text-ink font-sans antialiased; }
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
-  .on-ink :focus-visible { outline-color: var(--color-paper); }
+  .on-ink :focus-visible { outline-color: var(--color-saltillo); }
 }
 
 @utility container-site { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
-@utility eyebrow { @apply text-[13px] font-semibold uppercase tracking-[0.12em] text-muted; }
-@utility heading-section { @apply text-balance font-display text-[clamp(32px,3.8vw,48px)] font-extrabold leading-[1.1] tracking-[-0.03em]; }
-@utility btn { @apply inline-flex min-h-[52px] items-center justify-center rounded-md px-7 text-base font-semibold transition-colors; }
-@utility btn-primary { @apply btn bg-accent text-on-accent hover:opacity-85; }
+@utility eyebrow { @apply text-[13px] font-bold uppercase tracking-[0.14em] text-olive; }
+/* On iron: olive fails contrast, saltillo passes (7.6:1). */
+@utility eyebrow-on-dark { @apply text-[13px] font-bold uppercase tracking-[0.14em] text-saltillo; }
+/* Fraunces 600 with the SOFT axis at 100, per the kit. */
+@utility font-soft { font-variation-settings: "SOFT" 100; }
+@utility heading-section { @apply text-balance font-display font-soft text-[clamp(32px,3.8vw,52px)] font-semibold leading-[1.08] tracking-[-0.02em]; }
+@utility heading-card { @apply font-display font-soft text-[26px] font-semibold leading-[1.15] tracking-[-0.01em]; }
+/* Results (hero metrics, case-study numbers): Fraunces in cobalt, tabular figures. */
+@utility metric { @apply font-display font-soft font-semibold leading-none tabular-nums text-cobalt; }
+@utility text-link { @apply font-bold text-cobalt underline-offset-4 hover:underline; }
+@utility btn { @apply inline-flex min-h-[52px] items-center justify-center rounded-full px-7 text-base font-bold transition-colors; }
+@utility btn-primary { @apply btn bg-accent text-on-accent hover:bg-accent-deep; }
 @utility btn-secondary { @apply btn border-[1.5px] border-ink text-ink hover:bg-ink hover:text-paper; }
+/* Saltillo-tile band: section divider, at most twice per page. */
+@utility tile-band {
+  height: 18px;
+  background-color: var(--color-panel);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--color-accent) 0 3px, transparent 3.5px),
+    linear-gradient(45deg, transparent 46%, #C9B18C 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #C9B18C 46% 54%, transparent 54%);
+  background-size: 36px 18px, 18px 18px, 18px 18px;
+}
 @utility ph {
   background-color: var(--color-fill);
   background-image:

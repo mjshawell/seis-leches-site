@@ -7,8 +7,8 @@ import { process } from '../data/site';
     <h2 data-reveal style="--reveal-delay: 90ms" class="heading-section mb-14 max-w-[680px]">From first call to first dashboard in 30 days.</h2>
     <ol data-reveal-stagger class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {process.map((p) => (
-        <li class="border-t-2 border-ink pt-6">
-          <p class="text-sm font-bold text-muted">{p.n}</p>
+        <li class="border-t-2 border-accent pt-6">
+          <p class="font-display font-soft text-4xl font-semibold leading-none text-accent">{p.n}</p>
           <h3 class="mb-2.5 mt-3 text-xl font-bold">{p.title}</h3>
           <p class="text-[15px] leading-relaxed text-body">{p.body}</p>
         </li>

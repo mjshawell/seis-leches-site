@@ -15,19 +15,19 @@ import { services } from '../data/site';
   <div class="grid gap-6 md:grid-cols-3" data-reveal-stagger>
     {services.map((s) => (
       <article class:list={[
-        'flex flex-col gap-4 rounded-lg border-[1.5px] border-ink p-8',
-        s.featured ? 'on-ink bg-ink text-paper' : 'bg-paper',
+        'flex flex-col gap-4 rounded-[14px] border p-8',
+        s.featured ? 'on-ink border-ink bg-ink text-paper' : 'border-line bg-card',
       ]}>
         <div class="flex items-center justify-between">
-          <span class="text-sm font-bold">{s.step}</span>
-          <span class:list={['h-11 w-11 rounded-full border-[1.5px]', s.featured ? 'border-paper' : 'border-ink']} aria-hidden="true"></span>
+          <span class:list={['text-sm font-bold', s.featured ? 'text-saltillo' : 'text-accent']}>{s.step}</span>
+          <span class:list={['h-11 w-11 rounded-full border-[1.5px]', s.featured ? 'border-saltillo' : 'border-accent']} aria-hidden="true"></span>
         </div>
-        <h3 class="mt-2 text-[26px] font-bold leading-tight tracking-[-0.02em]">{s.title}</h3>
+        <h3 class="heading-card mt-2">{s.title}</h3>
         <p class:list={['leading-relaxed', s.featured ? 'text-ink-body' : 'text-body']}>{s.blurb}</p>
         <ul class:list={['mt-2 flex list-disc flex-col gap-2 border-t pl-[18px] pt-5 text-[15px] font-medium', s.featured ? 'border-ink-line' : 'border-line']}>
           {s.items.map((i) => <li>{i}</li>)}
         </ul>
-        <a href={s.href} class="mt-auto inline-flex min-h-11 items-center pt-3 font-bold hover:underline underline-offset-4">{s.cta} →</a>
+        <a href={s.href} class:list={['mt-auto inline-flex min-h-11 items-center pt-3 font-bold underline-offset-4 hover:underline', s.featured ? 'text-saltillo' : 'text-cobalt']}>{s.cta} →</a>
       </article>
     ))}
   </div>

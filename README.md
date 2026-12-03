@@ -22,11 +22,19 @@ npm run build    # static output in dist/
 
 Anything in `[BRACKETS]` is placeholder content.
 
-## Theming
+## Theming (Seis Leches Brand Kit)
 
-The site currently uses the black-and-white wireframe theme. Components only reference
-semantic tokens (`ink`, `paper`, `muted`, `accent`…), so applying the brand kit is a change
-to the `@theme` block in `src/styles/global.css`, not to every component.
+Colors, fonts and shared styles follow the team's **Seis Leches Brand Kit** ("Mission Modern").
+Components only reference semantic tokens (`ink` = iron, `paper` = limewash, `accent` =
+terracotta, `olive`, `saltillo`, `cobalt`…) defined in the `@theme` block of
+`src/styles/global.css`, so a brand change is an edit there.
+
+- **Type:** Fraunces (SOFT 100) for display and metrics, Manrope for body, both self-hosted.
+- **Cobalt is results-only:** use the `metric` and `text-link` utilities; never on dark bands.
+- **Logo:** `src/lib/logo.ts` holds the approved mark's paths exactly as in the kit (never redraw).
+  Use `<Logo variant="primary|reversed|iron|terracotta" wordmark />`. Static files are served at
+  `/logo/<variant>.svg`; the favicon is generated from the same paths.
+- **Tile band:** `<div class="tile-band">`, at most twice per page.
 
 ## Contact form
 
