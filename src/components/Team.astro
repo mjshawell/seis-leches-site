@@ -12,7 +12,7 @@ import { team } from '../data/site';
   <ul data-reveal-stagger class="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 lg:grid-cols-6">
     {team.map((m) => (
       <li>
-        <div class="ph aspect-[3/4] rounded-lg" role="img" aria-label={`Portrait placeholder, ${m.role}`}></div>
+        <div class="ph aspect-[3/4] rounded-t-[999px] rounded-b-lg" role="img" aria-label={`Portrait placeholder, ${m.role}`}></div>
         <p class="mt-3.5 text-[17px] font-bold">{m.name}</p>
         <p class="text-sm text-muted">{m.role}</p>
       </li>

@@ -1,15 +1,15 @@
 ---
-import { site, nav } from '../data/site';
+import { nav } from '../data/site';
+import Logo from './Logo.astro';
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
   <nav aria-label="Primary" class="container-site flex items-center justify-between gap-4 py-4">
-    <a href="/" class="flex min-h-11 items-center gap-3">
-      <span class="ph h-9 w-9 rounded-md" aria-hidden="true"></span>
-      <span class="text-xl font-extrabold tracking-tight">{site.name}</span>
+    <a href="/" class="flex min-h-11 items-center" aria-label="Seis Leches, home">
+      <Logo size={40} wordmark />
     </a>
 
-    <div class="hidden items-center gap-7 text-[15px] font-medium md:flex">
-      {nav.map((l) => <a href={l.href} class="hover:underline underline-offset-4">{l.label}</a>)}
+    <div class="hidden items-center gap-7 text-[15px] font-semibold md:flex">
+      {nav.map((l) => <a href={l.href} class="hover:text-accent">{l.label}</a>)}
       <a href="#contact" class="btn-primary min-h-11 px-5 text-[15px]">Book a strategy call</a>
     </div>
 
